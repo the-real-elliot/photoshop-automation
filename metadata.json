@@ -1,0 +1,6 @@
+{
+  "name": "STUDIOFLOW AI",
+  "description": "Autonomous professional wedding photography post-production and album automation studio with AI photo analysis, deterministic image correction, face-aware retouching, sheet composition, quality control, and print-ready exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

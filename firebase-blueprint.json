@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private studio user account profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "studioName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Wedding or event post-production project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "clientRef": { "type": "string", "maxLength": 120 },
+        "eventCategory": {
+          "type": "string",
+          "enum": [
+            "Nikah", "Walima", "Mehndi", "Manjha", "Engagement", "Baraat",
+            "Family Portraits", "Reception", "Couple Photography", "Haldi",
+            "Sangeet", "Wedding Ceremony", "Mandap", "Vidaai", "Birthday",
+            "Anniversary", "Family Function", "Pre-Wedding", "Corporate", "Graduation"
+          ]
+        },
+        "eventTradition": { "type": "string", "enum": ["Muslim", "Hindu", "General"] },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "ingesting", "analyzing", "processing", "review", "completed", "error"] },
+        "editingProfileId": { "type": "string", "maxLength": 128 },
+        "assetCount": { "type": "integer" },
+        "processedCount": { "type": "integer" },
+        "failedCount": { "type": "integer" },
+        "storageBytes": { "type": "integer" },
+        "printWidthIn": { "type": "number" },
+        "printHeightIn": { "type": "number" },
+        "printDpi": { "type": "integer" },
+        "bleedIn": { "type": "number" },
+        "safeMarginIn": { "type": "number" },
+        "gutterIn": { "type": "number" },
+        "colorProfile": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "eventCategory", "eventTradition", "status", "assetCount", "processedCount", "failedCount", "storageBytes", "createdAt", "updatedAt"]
+    },
+    "EditingProfile": {
+      "title": "EditingProfile",
+      "description": "Reusable studio colour grading and editing preference profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 500 },
+        "exposureBias": { "type": "number" },
+        "contrast": { "type": "number" },
+        "temperatureShift": { "type": "number" },
+        "tintShift": { "type": "number" },
+        "saturation": { "type": "number" },
+        "sharpening": { "type": "number" },
+        "vignette": { "type": "number" },
+        "preserveNaturalSkin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "category", "exposureBias", "contrast", "temperatureShift", "tintShift", "saturation", "sharpening", "vignette", "preserveNaturalSkin", "createdAt", "updatedAt"]
+    },
+    "Album": {
+      "title": "Album",
+      "description": "Saved album composition metadata synced per project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sheetCount": { "type": "integer" },
+        "widthIn": { "type": "number" },
+        "heightIn": { "type": "number" },
+        "dpi": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectId", "title", "sheetCount", "widthIn", "heightIn", "dpi", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated studio user profile (PII isolated to owner only)."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Top-level wedding post-production projects scoped to ownerId."
+    },
+    "/projects/{projectId}/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/Album" },
+      "description": "Album metadata subcollection gated by parent project ownership."
+    },
+    "/editingProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/EditingProfile" },
+      "description": "Reusable studio editing style profiles scoped to ownerId."
+    }
+  }
+}

@@ -1,0 +1,267 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global hardened helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(ownerId) {
+      return isVerifiedUser() && request.auth.uid == ownerId;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidProjectStatus(s) {
+      return s in ['draft', 'ingesting', 'analyzing', 'processing', 'review', 'completed', 'error'];
+    }
+
+    function isValidEventTradition(t) {
+      return t in ['Muslim', 'Hindu', 'General'];
+    }
+
+    function isValidEventCategory(c) {
+      return c in [
+        'Nikah', 'Walima', 'Mehndi', 'Manjha', 'Engagement', 'Baraat',
+        'Family Portraits', 'Reception', 'Couple Photography', 'Haldi',
+        'Sangeet', 'Wedding Ceremony', 'Mandap', 'Vidaai', 'Birthday',
+        'Anniversary', 'Family Function', 'Pre-Wedding', 'Corporate', 'Graduation'
+      ];
+    }
+
+    // Validation Blueprint: UserProfile
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'studioName', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidString(data.displayName, 1, 120)
+        && isValidString(data.email, 3, 200)
+        && isValidOptionalString(data, 'studioName', 120)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Project
+    function isValidProject(data, projectId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'name', 'eventCategory', 'eventTradition',
+          'status', 'assetCount', 'processedCount', 'failedCount',
+          'storageBytes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'clientRef', 'eventCategory', 'eventTradition',
+          'eventDate', 'status', 'editingProfileId', 'assetCount', 'processedCount',
+          'failedCount', 'storageBytes', 'printWidthIn', 'printHeightIn',
+          'printDpi', 'bleedIn', 'safeMarginIn', 'gutterIn', 'colorProfile',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == projectId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.name, 1, 160)
+        && isValidOptionalString(data, 'clientRef', 120)
+        && isValidEventCategory(data.eventCategory)
+        && isValidEventTradition(data.eventTradition)
+        && isValidOptionalString(data, 'eventDate', 40)
+        && isValidProjectStatus(data.status)
+        && isValidOptionalString(data, 'editingProfileId', 128)
+        && data.assetCount is int && data.assetCount >= 0 && data.assetCount <= 100000
+        && data.processedCount is int && data.processedCount >= 0 && data.processedCount <= 100000
+        && data.failedCount is int && data.failedCount >= 0 && data.failedCount <= 100000
+        && data.storageBytes is int && data.storageBytes >= 0
+        && (!('printWidthIn' in data) || (data.printWidthIn is number && data.printWidthIn >= 4 && data.printWidthIn <= 60))
+        && (!('printHeightIn' in data) || (data.printHeightIn is number && data.printHeightIn >= 4 && data.printHeightIn <= 60))
+        && (!('printDpi' in data) || (data.printDpi is int && data.printDpi >= 150 && data.printDpi <= 600))
+        && (!('bleedIn' in data) || (data.bleedIn is number && data.bleedIn >= 0 && data.bleedIn <= 1))
+        && (!('safeMarginIn' in data) || (data.safeMarginIn is number && data.safeMarginIn >= 0 && data.safeMarginIn <= 2))
+        && (!('gutterIn' in data) || (data.gutterIn is number && data.gutterIn >= 0 && data.gutterIn <= 2))
+        && isValidOptionalString(data, 'colorProfile', 64)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: EditingProfile
+    function isValidEditingProfile(data, profileId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'name', 'category', 'exposureBias', 'contrast',
+          'temperatureShift', 'tintShift', 'saturation', 'sharpening',
+          'vignette', 'preserveNaturalSkin', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'category', 'description', 'exposureBias',
+          'contrast', 'temperatureShift', 'tintShift', 'saturation',
+          'sharpening', 'vignette', 'preserveNaturalSkin', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == profileId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.name, 1, 120)
+        && isValidString(data.category, 1, 60)
+        && isValidOptionalString(data, 'description', 500)
+        && data.exposureBias is number && data.exposureBias >= -2 && data.exposureBias <= 2
+        && data.contrast is number && data.contrast >= 0.5 && data.contrast <= 2
+        && data.temperatureShift is number && data.temperatureShift >= -1 && data.temperatureShift <= 1
+        && data.tintShift is number && data.tintShift >= -1 && data.tintShift <= 1
+        && data.saturation is number && data.saturation >= 0.5 && data.saturation <= 1.8
+        && data.sharpening is number && data.sharpening >= 0 && data.sharpening <= 3
+        && data.vignette is number && data.vignette >= 0 && data.vignette <= 1
+        && data.preserveNaturalSkin is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Album
+    function isValidAlbum(data, projectId, albumId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'projectId', 'title', 'sheetCount',
+          'widthIn', 'heightIn', 'dpi', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'projectId', 'title', 'sheetCount',
+          'widthIn', 'heightIn', 'dpi', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id == albumId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidId(data.projectId)
+        && data.projectId == projectId
+        && isValidString(data.title, 1, 160)
+        && data.sheetCount is int && data.sheetCount >= 0 && data.sheetCount <= 200
+        && data.widthIn is number && data.widthIn >= 4 && data.widthIn <= 60
+        && data.heightIn is number && data.heightIn >= 4 && data.heightIn <= 60
+        && data.dpi is int && data.dpi >= 150 && data.dpi <= 600
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Private User Profiles (PII strictly owner-only)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'studioName', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Projects
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && isOwner(existing().ownerId);
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(projectId)
+        && isVerifiedUser()
+        && isValidProject(incoming(), projectId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId)
+        && isVerifiedUser()
+        && isValidProject(incoming(), projectId)
+        && isOwner(existing().ownerId)
+        && existing().status != 'completed'
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'clientRef', 'eventCategory', 'eventTradition', 'eventDate',
+            'status', 'editingProfileId', 'assetCount', 'processedCount',
+            'failedCount', 'storageBytes', 'printWidthIn', 'printHeightIn',
+            'printDpi', 'bleedIn', 'safeMarginIn', 'gutterIn', 'colorProfile', 'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(projectId) && isOwner(existing().ownerId);
+
+      // Master Gate subcollection for Albums
+      match /albums/{albumId} {
+        allow get: if isValidId(projectId) && isValidId(albumId) && isOwner(existing().ownerId);
+        allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(projectId) && isValidId(albumId)
+          && isVerifiedUser()
+          && isValidAlbum(incoming(), projectId, albumId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/projects/$(projectId))
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+        allow update: if isValidId(projectId) && isValidId(albumId)
+          && isVerifiedUser()
+          && isValidAlbum(incoming(), projectId, albumId)
+          && isOwner(existing().ownerId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'sheetCount', 'widthIn', 'heightIn', 'dpi', 'updatedAt'])
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+        allow delete: if isValidId(projectId) && isValidId(albumId) && isOwner(existing().ownerId);
+      }
+    }
+
+    // Reusable Studio Editing Profiles
+    match /editingProfiles/{profileId} {
+      allow get: if isValidId(profileId) && isOwner(existing().ownerId);
+      allow list: if isVerifiedUser() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(profileId)
+        && isVerifiedUser()
+        && isValidEditingProfile(incoming(), profileId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(profileId)
+        && isVerifiedUser()
+        && isValidEditingProfile(incoming(), profileId)
+        && isOwner(existing().ownerId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'description', 'exposureBias', 'contrast',
+          'temperatureShift', 'tintShift', 'saturation', 'sharpening',
+          'vignette', 'preserveNaturalSkin', 'updatedAt'
+        ]);
+      allow delete: if isValidId(profileId) && isOwner(existing().ownerId);
+    }
+  }
+}
