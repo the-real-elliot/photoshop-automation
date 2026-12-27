@@ -114,39 +114,39 @@ export function EditingProfilesView({ profiles, geminiConfigured, onRefresh }: P
 
   return (
     <div className="space-y-8 max-w-5xl">
-      <div className="border-b border-[#26262D] pb-6">
-        <p className="text-xs font-medium text-[#C9A96E] tracking-[0.08em] mb-1.5">My Editing Style</p>
-        <h1 className="font-display text-4xl text-[#F2EDE4]">Editing Profiles</h1>
-        <p className="text-sm text-[#B8B0A2] mt-2">
+      <div className="border-b border-hairline pb-6">
+        <p className="text-xs font-medium text-champagne tracking-[0.08em] mb-1.5">My Editing Style</p>
+        <h1 className="font-display text-4xl text-ivory">Editing Profiles</h1>
+        <p className="text-sm text-ivory-muted mt-2">
           Save reusable photographic grading profiles or upload paired original and edited reference photographs so AI can infer your studio look.
         </p>
       </div>
 
-      {notice && <div className="border border-[#4E9A6E]/50 bg-[#131C16] px-4 py-2.5 text-xs text-[#F2EDE4]">{notice}</div>}
-      {errorMsg && <div role="alert" className="border border-[#C45C5C]/50 bg-[#231517] px-4 py-2.5 text-xs text-[#F2EDE4]">{errorMsg}</div>}
+      {notice && <div className="border border-ok/50 bg-[#131C16] px-4 py-2.5 text-xs text-ivory">{notice}</div>}
+      {errorMsg && <div role="alert" className="border border-err/50 bg-[#231517] px-4 py-2.5 text-xs text-ivory">{errorMsg}</div>}
 
       {/* Saved Profiles */}
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {profiles.map((p) => (
-          <div key={p.id} className="border border-[#26262D] bg-[#141418] p-5 flex flex-col justify-between gap-4">
+          <div key={p.id} className="border border-hairline bg-charcoal p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="font-display text-xl text-[#F2EDE4]">{p.name}</h2>
-                  <p className="text-xs text-[#C9A96E]">{p.category}</p>
+                  <h2 className="font-display text-xl text-ivory">{p.name}</h2>
+                  <p className="text-xs text-champagne">{p.category}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => void handleDelete(p.id)}
                   aria-label={`Delete profile ${p.name}`}
-                  className="p-1.5 text-[#847D72] hover:text-[#C45C5C] border border-[#26262D]"
+                  className="p-1.5 text-ivory-dim hover:text-err border border-hairline"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
-              {p.description && <p className="text-xs text-[#B8B0A2] leading-relaxed">{p.description}</p>}
+              {p.description && <p className="text-xs text-ivory-muted leading-relaxed">{p.description}</p>}
             </div>
-            <div className="border-t border-[#26262D] pt-3 grid grid-cols-2 gap-1.5 font-mono text-[11px] text-[#847D72] tabular-nums">
+            <div className="border-t border-hairline pt-3 grid grid-cols-2 gap-1.5 font-mono text-[11px] text-ivory-dim tabular-nums">
               <span>Exp: {p.exposureBias > 0 ? `+${p.exposureBias}` : p.exposureBias}</span>
               <span>Contrast: {p.contrast}×</span>
               <span>Temp: {p.temperatureShift}</span>
@@ -159,41 +159,41 @@ export function EditingProfilesView({ profiles, geminiConfigured, onRefresh }: P
       </section>
 
       {/* Reference Pair Inference + Create Profile Form */}
-      <form onSubmit={handleSave} className="border border-[#26262D] bg-[#141418] p-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#26262D] pb-4">
+      <form onSubmit={handleSave} className="border border-hairline bg-charcoal p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
           <div>
-            <h2 className="font-display text-2xl text-[#F2EDE4]">Create Style Profile</h2>
-            <p className="text-xs text-[#847D72] mt-1">Tune parameters manually or infer from an Original + Edited reference pair.</p>
+            <h2 className="font-display text-2xl text-ivory">Create Style Profile</h2>
+            <p className="text-xs text-ivory-dim mt-1">Tune parameters manually or infer from an Original + Edited reference pair.</p>
           </div>
         </div>
 
         {/* Paired Upload */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end border border-[#26262D] bg-[#0F0F13] p-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end border border-hairline bg-[#0F0F13] p-4">
           <div>
-            <label htmlFor="ref-orig" className="block text-xs text-[#B8B0A2] mb-1.5">Original Reference</label>
+            <label htmlFor="ref-orig" className="block text-xs text-ivory-muted mb-1.5">Original Reference</label>
             <input
               id="ref-orig"
               type="file"
               accept="image/*"
               onChange={(e) => setOrigFile(e.target.files?.[0] ?? null)}
-              className="w-full text-xs text-[#B8B0A2]"
+              className="w-full text-xs text-ivory-muted"
             />
           </div>
           <div>
-            <label htmlFor="ref-edit" className="block text-xs text-[#B8B0A2] mb-1.5">Edited Reference</label>
+            <label htmlFor="ref-edit" className="block text-xs text-ivory-muted mb-1.5">Edited Reference</label>
             <input
               id="ref-edit"
               type="file"
               accept="image/*"
               onChange={(e) => setEditFile(e.target.files?.[0] ?? null)}
-              className="w-full text-xs text-[#B8B0A2]"
+              className="w-full text-xs text-ivory-muted"
             />
           </div>
           <button
             type="button"
             disabled={inferring || !geminiConfigured || !origFile || !editFile}
             onClick={() => void handleInfer()}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium border border-[#3A3327] text-[#C9A96E] hover:bg-[#1D1C19] disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium border border-[#3A3327] text-champagne hover:bg-[#1D1C19] disabled:opacity-40 whitespace-nowrap"
           >
             <Upload className="w-3.5 h-3.5" />
             {inferring ? 'Analyzing Pair…' : 'Infer Style with AI'}
@@ -202,70 +202,70 @@ export function EditingProfilesView({ profiles, geminiConfigured, onRefresh }: P
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="ep-name" className="block text-xs text-[#B8B0A2] mb-1.5">Profile Name *</label>
+            <label htmlFor="ep-name" className="block text-xs text-ivory-muted mb-1.5">Profile Name *</label>
             <input
               id="ep-name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Golden Hour Outdoor"
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2 outline-none focus:border-[#C9A96E]"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2 outline-none focus:border-champagne"
             />
           </div>
           <div>
-            <label htmlFor="ep-cat" className="block text-xs text-[#B8B0A2] mb-1.5">Category</label>
+            <label htmlFor="ep-cat" className="block text-xs text-ivory-muted mb-1.5">Category</label>
             <select
               id="ep-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2 outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2 outline-none"
             >
               {PROFILE_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="md:col-span-2">
-            <label htmlFor="ep-desc" className="block text-xs text-[#B8B0A2] mb-1.5">Description</label>
+            <label htmlFor="ep-desc" className="block text-xs text-ivory-muted mb-1.5">Description</label>
             <input
               id="ep-desc"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Notes on lighting mood, skin tone targets, and colour grading"
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2 outline-none focus:border-[#C9A96E]"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2 outline-none focus:border-champagne"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
           <label className="space-y-1">
-            <span className="flex justify-between text-[#B8B0A2]"><span>Exposure Bias</span><span className="font-mono tabular-nums">{exposureBias}</span></span>
-            <input type="range" min={-1} max={1} step={0.02} value={exposureBias} onChange={(e) => setExposureBias(Number(e.target.value))} className="w-full accent-[#C9A96E]" />
+            <span className="flex justify-between text-ivory-muted"><span>Exposure Bias</span><span className="font-mono tabular-nums">{exposureBias}</span></span>
+            <input type="range" min={-1} max={1} step={0.02} value={exposureBias} onChange={(e) => setExposureBias(Number(e.target.value))} className="w-full accent-champagne" />
           </label>
           <label className="space-y-1">
-            <span className="flex justify-between text-[#B8B0A2]"><span>Contrast</span><span className="font-mono tabular-nums">{contrast}</span></span>
-            <input type="range" min={0.85} max={1.35} step={0.01} value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="w-full accent-[#C9A96E]" />
+            <span className="flex justify-between text-ivory-muted"><span>Contrast</span><span className="font-mono tabular-nums">{contrast}</span></span>
+            <input type="range" min={0.85} max={1.35} step={0.01} value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="w-full accent-champagne" />
           </label>
           <label className="space-y-1">
-            <span className="flex justify-between text-[#B8B0A2]"><span>Temperature</span><span className="font-mono tabular-nums">{temperatureShift}</span></span>
-            <input type="range" min={-0.5} max={0.5} step={0.02} value={temperatureShift} onChange={(e) => setTemperatureShift(Number(e.target.value))} className="w-full accent-[#C9A96E]" />
+            <span className="flex justify-between text-ivory-muted"><span>Temperature</span><span className="font-mono tabular-nums">{temperatureShift}</span></span>
+            <input type="range" min={-0.5} max={0.5} step={0.02} value={temperatureShift} onChange={(e) => setTemperatureShift(Number(e.target.value))} className="w-full accent-champagne" />
           </label>
           <label className="space-y-1">
-            <span className="flex justify-between text-[#B8B0A2]"><span>Tint</span><span className="font-mono tabular-nums">{tintShift}</span></span>
-            <input type="range" min={-0.5} max={0.5} step={0.02} value={tintShift} onChange={(e) => setTintShift(Number(e.target.value))} className="w-full accent-[#C9A96E]" />
+            <span className="flex justify-between text-ivory-muted"><span>Tint</span><span className="font-mono tabular-nums">{tintShift}</span></span>
+            <input type="range" min={-0.5} max={0.5} step={0.02} value={tintShift} onChange={(e) => setTintShift(Number(e.target.value))} className="w-full accent-champagne" />
           </label>
           <label className="space-y-1">
-            <span className="flex justify-between text-[#B8B0A2]"><span>Saturation</span><span className="font-mono tabular-nums">{saturation}</span></span>
-            <input type="range" min={0.8} max={1.35} step={0.01} value={saturation} onChange={(e) => setSaturation(Number(e.target.value))} className="w-full accent-[#C9A96E]" />
+            <span className="flex justify-between text-ivory-muted"><span>Saturation</span><span className="font-mono tabular-nums">{saturation}</span></span>
+            <input type="range" min={0.8} max={1.35} step={0.01} value={saturation} onChange={(e) => setSaturation(Number(e.target.value))} className="w-full accent-champagne" />
           </label>
           <label className="space-y-1">
-            <span className="flex justify-between text-[#B8B0A2]"><span>Sharpening</span><span className="font-mono tabular-nums">{sharpening}</span></span>
-            <input type="range" min={0} max={2} step={0.05} value={sharpening} onChange={(e) => setSharpening(Number(e.target.value))} className="w-full accent-[#C9A96E]" />
+            <span className="flex justify-between text-ivory-muted"><span>Sharpening</span><span className="font-mono tabular-nums">{sharpening}</span></span>
+            <input type="range" min={0} max={2} step={0.05} value={sharpening} onChange={(e) => setSharpening(Number(e.target.value))} className="w-full accent-champagne" />
           </label>
           <label className="space-y-1">
-            <span className="flex justify-between text-[#B8B0A2]"><span>Vignette</span><span className="font-mono tabular-nums">{vignette}</span></span>
-            <input type="range" min={0} max={0.3} step={0.01} value={vignette} onChange={(e) => setVignette(Number(e.target.value))} className="w-full accent-[#C9A96E]" />
+            <span className="flex justify-between text-ivory-muted"><span>Vignette</span><span className="font-mono tabular-nums">{vignette}</span></span>
+            <input type="range" min={0} max={0.3} step={0.01} value={vignette} onChange={(e) => setVignette(Number(e.target.value))} className="w-full accent-champagne" />
           </label>
-          <label className="inline-flex items-center gap-2 text-[#B8B0A2] pt-4 cursor-pointer">
-            <input type="checkbox" checked={preserveNaturalSkin} onChange={(e) => setPreserveNaturalSkin(e.target.checked)} className="accent-[#C9A96E]" />
+          <label className="inline-flex items-center gap-2 text-ivory-muted pt-4 cursor-pointer">
+            <input type="checkbox" checked={preserveNaturalSkin} onChange={(e) => setPreserveNaturalSkin(e.target.checked)} className="accent-champagne" />
             Protect natural skin tones
           </label>
         </div>
@@ -274,7 +274,7 @@ export function EditingProfilesView({ profiles, geminiConfigured, onRefresh }: P
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C9A96E] text-[#0B0B0D] text-sm font-semibold hover:bg-[#D8BC87] transition-colors disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-champagne text-obsidian text-sm font-semibold hover:bg-champagne-hover transition-colors disabled:opacity-40 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             {saving ? 'Saving…' : 'Save Editing Profile'}

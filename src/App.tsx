@@ -2,7 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { Menu } from 'lucide-react';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { StudioSidebar, type StudioView } from './components/StudioSidebar';
+import { CommandPalette } from './components/studio/CommandPalette';
+import { Intro } from './components/studio/Intro';
+import { StudioCursor } from './components/studio/StudioCursor';
+import { NAV_ITEMS, StudioSidebar, type StudioView } from './components/StudioSidebar';
 import { AlbumDesignerView } from './components/views/AlbumDesignerView';
 import { AiAnalysisView } from './components/views/AiAnalysisView';
 import { BatchEditorView } from './components/views/BatchEditorView';
@@ -190,11 +193,11 @@ function StudioApp() {
     }
   };
 
-  const handleStartAnalyze = async () => {
+  const handleStartAnalyze = async (assetIds?: string[]) => {
     if (!activeProject) return;
     setBannerError(null);
     try {
-      await studioApi.startAnalyze(activeProject.id);
+      await studioApi.startAnalyze(activeProject.id, assetIds);
       setActiveView('batch');
       await loadProjectDetails(activeProject.id);
     } catch (err) {
@@ -202,11 +205,11 @@ function StudioApp() {
     }
   };
 
-  const handleStartProcess = async () => {
+  const handleStartProcess = async (assetIds?: string[]) => {
     if (!activeProject) return;
     setBannerError(null);
     try {
-      await studioApi.startProcess(activeProject.id);
+      await studioApi.startProcess(activeProject.id, assetIds);
       setActiveView('batch');
       await loadProjectDetails(activeProject.id);
     } catch (err) {
@@ -234,8 +237,21 @@ function StudioApp() {
     }
   };
 
+  const commands = [
+    ...NAV_ITEMS.filter((i) => !i.needsProject || activeProject).map((i) => ({
+      id: i.id, label: i.label, hint: 'Page', run: () => setActiveView(i.id),
+    })),
+    ...(dashboard?.projects ?? []).map((p) => ({
+      id: p.id, label: p.name, hint: 'Project',
+      run: () => { setActiveProjectId(p.id); setActiveView('library'); },
+    })),
+  ];
+
   return (
-    <div className="min-h-screen flex bg-[#0B0B0D] text-[#F2EDE4]">
+    <div className="min-h-screen flex bg-obsidian text-ivory">
+      <Intro />
+      <StudioCursor />
+      <CommandPalette commands={commands} />
       <StudioSidebar
         activeView={activeView}
         onSelectView={setActiveView}
@@ -257,22 +273,22 @@ function StudioApp() {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Compact Mobile Header (well under 15% viewport cap) */}
-        <header className="lg:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between gap-4 bg-[#111115] border-b border-[#26262D]">
+        <header className="lg:hidden sticky top-0 z-30 h-14 px-4 flex items-center justify-between gap-4 bg-charcoal border-b border-hairline">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
-            className="p-2 text-[#F2EDE4] hover:text-[#C9A96E]"
+            className="p-2 text-ivory hover:text-champagne"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <span className="font-display text-xl tracking-[0.06em] text-[#F2EDE4] whitespace-nowrap">
+          <span className="font-display text-xl tracking-[0.06em] text-ivory whitespace-nowrap">
             STUDIOFLOW AI
           </span>
           <button
             type="button"
             onClick={() => setActiveView('new-project')}
-            className="text-xs font-medium text-[#C9A96E] whitespace-nowrap"
+            className="text-xs font-medium text-champagne whitespace-nowrap"
           >
             New
           </button>
@@ -280,20 +296,22 @@ function StudioApp() {
 
         <main className="flex-1 px-5 py-7 md:px-10 md:py-9 max-w-[1440px] w-full mx-auto">
           {bannerError && (
-            <div role="alert" className="mb-6 border border-[#C45C5C]/50 bg-[#231517] px-4 py-3 text-xs text-[#F2EDE4] flex items-center justify-between gap-4">
+            <div role="alert" className="mb-6 border border-err/50 bg-[#231517] px-4 py-3 text-xs text-ivory flex items-center justify-between gap-4">
               <span>{bannerError}</span>
               <button
                 type="button"
                 onClick={() => setBannerError(null)}
-                className="text-[#B8B0A2] hover:text-[#F2EDE4] whitespace-nowrap"
+                className="text-ivory-muted hover:text-ivory whitespace-nowrap"
               >
                 Dismiss
               </button>
             </div>
           )}
 
+          <div key={activeView} className="view-enter">
           {activeView === 'dashboard' && (
             <DashboardView
+              frames={assets.slice(0, 14).map((a) => a.thumbnailUrl)}
               dashboard={dashboard}
               loading={loadingDash}
               onCreateNew={() => setActiveView('new-project')}
@@ -317,8 +335,8 @@ function StudioApp() {
                 void loadProjectDetails(activeProject.id);
                 void studioApi.getDashboard().then(setDashboard).catch(() => {});
               }}
-              onStartAnalyze={() => void handleStartAnalyze()}
-              onStartProcess={() => void handleStartProcess()}
+              onStartAnalyze={(ids) => void handleStartAnalyze(ids)}
+              onStartProcess={(ids) => void handleStartProcess(ids)}
             />
           )}
 
@@ -382,6 +400,7 @@ function StudioApp() {
           )}
 
           {activeView === 'settings' && <SettingsView runtime={runtime} />}
+          </div>
         </main>
       </div>
     </div>

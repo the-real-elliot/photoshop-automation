@@ -111,26 +111,26 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl">
-      <div className="border-b border-[#26262D] pb-6">
-        <p className="text-xs font-medium text-[#C9A96E] tracking-[0.08em] mb-2">Bulk Ingestion</p>
-        <h1 className="font-display text-4xl text-[#F2EDE4]">New Project</h1>
-        <p className="text-sm text-[#B8B0A2] mt-2">
+      <div className="border-b border-hairline pb-6">
+        <p className="text-xs font-medium text-champagne tracking-[0.08em] mb-2">Bulk Ingestion</p>
+        <h1 className="font-display text-4xl text-ivory">New Project</h1>
+        <p className="text-sm text-ivory-muted mt-2">
           Configure event context, album print specifications, and your studio editing profile, then upload photographs or ZIP archives. Originals are stored immutably.
         </p>
       </div>
 
       {errorMsg && (
-        <div role="alert" className="border border-[#C45C5C]/50 bg-[#231517] px-4 py-3 text-sm text-[#F2EDE4]">
+        <div role="alert" className="border border-err/50 bg-[#231517] px-4 py-3 text-sm text-ivory">
           {errorMsg}
         </div>
       )}
 
       {/* Project Metadata */}
-      <section className="border border-[#26262D] bg-[#141418] p-6 space-y-5">
-        <h2 className="font-display text-2xl text-[#F2EDE4]">Project & Event Details</h2>
+      <section className="border border-hairline bg-charcoal p-6 space-y-5">
+        <h2 className="font-display text-2xl text-ivory">Project & Event Details</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="np-name" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="np-name" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Project Name *
             </label>
             <input
@@ -140,11 +140,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Ayesha & Hamza Nikah"
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2.5 focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2.5 focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="np-client" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="np-client" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Client Reference
             </label>
             <input
@@ -153,18 +153,18 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               value={clientRef}
               onChange={(e) => setClientRef(e.target.value)}
               placeholder="e.g. SF-2026-041"
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2.5 focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2.5 focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="np-tradition" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="np-tradition" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Event Tradition Context
             </label>
             <select
               id="np-tradition"
               value={tradition}
               onChange={(e) => handleTraditionChange(e.target.value as EventTradition)}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2.5 focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2.5 focus:border-champagne outline-none"
             >
               <option value="Muslim">Muslim Events</option>
               <option value="Hindu">Hindu Events</option>
@@ -172,14 +172,14 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
             </select>
           </div>
           <div>
-            <label htmlFor="np-category" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="np-category" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Event Category
             </label>
             <select
               id="np-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as EventCategory)}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2.5 focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2.5 focus:border-champagne outline-none"
             >
               {EVENT_CATEGORIES_BY_TRADITION[tradition].map((c) => (
                 <option key={c} value={c}>
@@ -189,7 +189,7 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
             </select>
           </div>
           <div>
-            <label htmlFor="np-date" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="np-date" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Event Date
             </label>
             <input
@@ -197,18 +197,18 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               type="date"
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2.5 focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2.5 focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="np-profile" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="np-profile" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Studio Editing Profile
             </label>
             <select
               id="np-profile"
               value={editingProfileId}
               onChange={(e) => setEditingProfileId(e.target.value)}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2.5 focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2.5 focus:border-champagne outline-none"
             >
               <option value="">Balanced Default</option>
               {profiles.map((p) => (
@@ -222,11 +222,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
       </section>
 
       {/* Print Specifications */}
-      <section className="border border-[#26262D] bg-[#141418] p-6 space-y-5">
-        <h2 className="font-display text-2xl text-[#F2EDE4]">Album Print Specifications</h2>
+      <section className="border border-hairline bg-charcoal p-6 space-y-5">
+        <h2 className="font-display text-2xl text-ivory">Album Print Specifications</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           <div>
-            <label htmlFor="ps-width" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-width" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Spread Width (in)
             </label>
             <input
@@ -237,11 +237,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               max="60"
               value={printSpecs.widthIn}
               onChange={(e) => setPrintSpecs({ ...printSpecs, widthIn: Number(e.target.value) })}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] font-mono text-sm px-3 py-2.5 tabular-nums focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory font-mono text-sm px-3 py-2.5 tabular-nums focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ps-height" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-height" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Spread Height (in)
             </label>
             <input
@@ -252,11 +252,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               max="60"
               value={printSpecs.heightIn}
               onChange={(e) => setPrintSpecs({ ...printSpecs, heightIn: Number(e.target.value) })}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] font-mono text-sm px-3 py-2.5 tabular-nums focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory font-mono text-sm px-3 py-2.5 tabular-nums focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ps-dpi" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-dpi" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Print DPI
             </label>
             <input
@@ -267,11 +267,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               max="600"
               value={printSpecs.dpi}
               onChange={(e) => setPrintSpecs({ ...printSpecs, dpi: Number(e.target.value) })}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] font-mono text-sm px-3 py-2.5 tabular-nums focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory font-mono text-sm px-3 py-2.5 tabular-nums focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ps-bleed" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-bleed" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Bleed (in)
             </label>
             <input
@@ -282,11 +282,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               max="1"
               value={printSpecs.bleedIn}
               onChange={(e) => setPrintSpecs({ ...printSpecs, bleedIn: Number(e.target.value) })}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] font-mono text-sm px-3 py-2.5 tabular-nums focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory font-mono text-sm px-3 py-2.5 tabular-nums focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ps-margin" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-margin" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Safe Margin (in)
             </label>
             <input
@@ -297,11 +297,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               max="2"
               value={printSpecs.safeMarginIn}
               onChange={(e) => setPrintSpecs({ ...printSpecs, safeMarginIn: Number(e.target.value) })}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] font-mono text-sm px-3 py-2.5 tabular-nums focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory font-mono text-sm px-3 py-2.5 tabular-nums focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ps-gutter" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-gutter" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Gutter (in)
             </label>
             <input
@@ -312,11 +312,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               max="2"
               value={printSpecs.gutterIn}
               onChange={(e) => setPrintSpecs({ ...printSpecs, gutterIn: Number(e.target.value) })}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] font-mono text-sm px-3 py-2.5 tabular-nums focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory font-mono text-sm px-3 py-2.5 tabular-nums focus:border-champagne outline-none"
             />
           </div>
           <div>
-            <label htmlFor="ps-profile" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-profile" className="block text-xs font-medium text-ivory-muted mb-1.5">
               Colour Profile
             </label>
             <select
@@ -325,7 +325,7 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               onChange={(e) =>
                 setPrintSpecs({ ...printSpecs, colorProfile: e.target.value as PrintSpecs['colorProfile'] })
               }
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-sm px-3 py-2.5 focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory text-sm px-3 py-2.5 focus:border-champagne outline-none"
             >
               <option value="sRGB">sRGB</option>
               <option value="Adobe RGB (1998)">Adobe RGB (1998)</option>
@@ -333,7 +333,7 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
             </select>
           </div>
           <div>
-            <label htmlFor="ps-quality" className="block text-xs font-medium text-[#B8B0A2] mb-1.5">
+            <label htmlFor="ps-quality" className="block text-xs font-medium text-ivory-muted mb-1.5">
               JPEG Quality (%)
             </label>
             <input
@@ -343,28 +343,28 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
               max="100"
               value={printSpecs.exportQuality}
               onChange={(e) => setPrintSpecs({ ...printSpecs, exportQuality: Number(e.target.value) })}
-              className="w-full bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] font-mono text-sm px-3 py-2.5 tabular-nums focus:border-[#C9A96E] outline-none"
+              className="w-full bg-surface border border-hairline text-ivory font-mono text-sm px-3 py-2.5 tabular-nums focus:border-champagne outline-none"
             />
           </div>
         </div>
       </section>
 
       {/* Bulk Upload Dropzone */}
-      <section className="border border-[#26262D] bg-[#141418] p-6 space-y-4">
+      <section className="border border-hairline bg-charcoal p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-display text-2xl text-[#F2EDE4]">Upload Photographs</h2>
+          <h2 className="font-display text-2xl text-ivory">Upload Photographs</h2>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-[#26262D] text-[#F2EDE4] hover:border-[#C9A96E] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-hairline text-ivory hover:border-champagne transition-colors whitespace-nowrap"
             >
               <Upload className="w-3.5 h-3.5" /> Add Files / ZIP
             </button>
             <button
               type="button"
               onClick={() => folderInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-[#26262D] text-[#F2EDE4] hover:border-[#C9A96E] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-hairline text-ivory hover:border-champagne transition-colors whitespace-nowrap"
             >
               <FolderOpen className="w-3.5 h-3.5" /> Add Folder
             </button>
@@ -400,26 +400,26 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
             addFiles(e.dataTransfer.files);
           }}
           className={`border border-dashed px-6 py-12 text-center transition-colors ${
-            dragActive ? 'border-[#C9A96E] bg-[#1D1C19]' : 'border-[#34343D] bg-[#0F0F13]'
+            dragActive ? 'border-champagne bg-[#1D1C19]' : 'border-[#34343D] bg-[#0F0F13]'
           }`}
         >
-          <p className="text-sm text-[#F2EDE4] mb-1">
+          <p className="text-sm text-ivory mb-1">
             Drag and drop JPG, PNG, TIFF, WebP photographs or ZIP archives
           </p>
-          <p className="text-xs text-[#847D72]">
+          <p className="text-xs text-ivory-dim">
             Automatic EXIF parsing, orientation correction, SHA-256 duplicate detection, perceptual near-duplicate grouping, and thumbnail generation run on ingestion.
           </p>
         </div>
 
         {selectedFiles.length > 0 && (
-          <div className="flex items-center justify-between text-xs text-[#B8B0A2] pt-2">
+          <div className="flex items-center justify-between text-xs text-ivory-muted pt-2">
             <span className="font-mono tabular-nums">
               {selectedFiles.length} file{selectedFiles.length === 1 ? '' : 's'} queued · {formatBytes(totalSelectedBytes)}
             </span>
             <button
               type="button"
               onClick={() => setSelectedFiles([])}
-              className="text-[#847D72] hover:text-[#F2EDE4] transition-colors"
+              className="text-ivory-dim hover:text-ivory transition-colors"
             >
               Clear selection
             </button>
@@ -428,11 +428,11 @@ export function NewProjectView({ profiles, onProjectCreated }: Props) {
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <p className="text-xs text-[#847D72]">{statusMessage ?? 'You can also upload more photographs inside Photo Library.'}</p>
+        <p className="text-xs text-ivory-dim">{statusMessage ?? 'You can also upload more photographs inside Photo Library.'}</p>
         <button
           type="submit"
           disabled={submitting}
-          className="px-6 py-3 bg-[#C9A96E] text-[#0B0B0D] text-sm font-semibold hover:bg-[#D8BC87] transition-colors disabled:opacity-50 whitespace-nowrap"
+          className="px-6 py-3 bg-champagne text-obsidian text-sm font-semibold hover:bg-champagne-hover transition-colors disabled:opacity-50 whitespace-nowrap"
         >
           {submitting ? 'Creating & Ingesting…' : selectedFiles.length > 0 ? `Create Project & Upload (${selectedFiles.length})` : 'Create Project'}
         </button>

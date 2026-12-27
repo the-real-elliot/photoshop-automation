@@ -80,13 +80,13 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#26262D] pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-6">
         <div>
-          <p className="text-xs font-medium text-[#C9A96E] tracking-[0.08em] mb-1.5">
+          <p className="text-xs font-medium text-champagne tracking-[0.08em] mb-1.5">
             Print Composition · {project.printSpecs.widthIn}×{project.printSpecs.heightIn}" @ {project.printSpecs.dpi} DPI
           </p>
-          <h1 className="font-display text-4xl text-[#F2EDE4]">Album Designer</h1>
-          <p className="text-xs text-[#847D72] mt-1.5">
+          <h1 className="font-display text-4xl text-ivory">Album Designer</h1>
+          <p className="text-xs text-ivory-dim mt-1.5">
             Automatic event sequencing, varied spread templates, face-aware focal crops, bleed guides, and gutter alignment.
           </p>
         </div>
@@ -94,20 +94,20 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
           type="button"
           disabled={generating || assets.length === 0}
           onClick={() => void handleGenerate()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C9A96E] text-[#0B0B0D] text-sm font-semibold hover:bg-[#D8BC87] transition-colors disabled:opacity-40 whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-champagne text-obsidian text-sm font-semibold hover:bg-champagne-hover transition-colors disabled:opacity-40 whitespace-nowrap shrink-0"
         >
           <Wand2 className="w-4 h-4" />
           {generating ? 'Designing…' : activeAlbum ? 'Regenerate Album' : 'Generate Album Sheets'}
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-5 text-xs text-[#B8B0A2]">
+      <div className="flex flex-wrap items-center gap-5 text-xs text-ivory-muted">
         <label className="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap">
           <input
             type="checkbox"
             checked={allowReuse}
             onChange={(e) => setAllowReuse(e.target.checked)}
-            className="accent-[#C9A96E]"
+            className="accent-champagne"
           />
           Allow photo reuse
         </label>
@@ -116,28 +116,28 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
             type="checkbox"
             checked={showGuides}
             onChange={(e) => setShowGuides(e.target.checked)}
-            className="accent-[#C9A96E]"
+            className="accent-champagne"
           />
           Show print guides
         </label>
       </div>
 
       {errorMsg && (
-        <div role="alert" className="border border-[#C45C5C]/50 bg-[#231517] px-4 py-3 text-xs text-[#F2EDE4]">{errorMsg}</div>
+        <div role="alert" className="border border-err/50 bg-[#231517] px-4 py-3 text-xs text-ivory">{errorMsg}</div>
       )}
 
       {!activeAlbum || activeAlbum.sheets.length === 0 ? (
-        <div className="border border-[#26262D] bg-[#141418] p-14 text-center space-y-4">
-          <Layers className="w-8 h-8 text-[#847D72] mx-auto" />
-          <h2 className="font-display text-2xl text-[#F2EDE4]">No album spreads generated yet</h2>
-          <p className="text-xs text-[#847D72] max-w-md mx-auto">
+        <div className="border border-hairline bg-charcoal p-14 text-center space-y-4">
+          <Layers className="w-8 h-8 text-ivory-dim mx-auto" />
+          <h2 className="font-display text-2xl text-ivory">No album spreads generated yet</h2>
+          <p className="text-xs text-ivory-dim max-w-md mx-auto">
             Click Generate Album Sheets to automatically sequence your uploaded wedding photographs into print-ready spreads using face-aware cropping.
           </p>
         </div>
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* Sheet List */}
-          <div className="xl:col-span-3 border border-[#26262D] bg-[#141418] divide-y divide-[#26262D] max-h-[640px] overflow-y-auto">
+          <div className="xl:col-span-3 border border-hairline bg-charcoal divide-y divide-hairline max-h-[640px] overflow-y-auto">
             {activeAlbum.sheets.map((sheet) => {
               const selected = activeSheet?.id === sheet.id;
               return (
@@ -146,13 +146,13 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
                   type="button"
                   onClick={() => setSelectedSheetId(sheet.id)}
                   className={`w-full p-3.5 text-left transition-colors ${
-                    selected ? 'bg-[#1D1C19] border-l-0' : 'hover:bg-[#19191E]'
+                    selected ? 'bg-[#1D1C19] border-l-0' : 'hover:bg-surface'
                   }`}
                 >
-                  <p className="text-xs font-medium text-[#F2EDE4]">
+                  <p className="text-xs font-medium text-ivory">
                     Spread {sheet.sheetNumber} · {sheet.slots.length} photo{sheet.slots.length === 1 ? '' : 's'}
                   </p>
-                  <p className="text-[11px] text-[#847D72] mt-0.5 truncate">{sheet.title}</p>
+                  <p className="text-[11px] text-ivory-dim mt-0.5 truncate">{sheet.title}</p>
                 </button>
               );
             })}
@@ -162,17 +162,17 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
           <div className="xl:col-span-9 space-y-5">
             {activeSheet && (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-4 border border-[#26262D] bg-[#141418] px-5 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border border-hairline bg-charcoal px-5 py-3.5">
                   <div>
-                    <h2 className="font-display text-2xl text-[#F2EDE4]">{activeSheet.title}</h2>
-                    <p className="text-xs text-[#847D72]">{activeSheet.notes}</p>
+                    <h2 className="font-display text-2xl text-ivory">{activeSheet.title}</h2>
+                    <p className="text-xs text-ivory-dim">{activeSheet.notes}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <select
                       aria-label="Layout template"
                       value={activeSheet.templateId}
                       onChange={(e) => void handleTemplateChange(e.target.value as LayoutTemplateId)}
-                      className="bg-[#1B1B20] border border-[#26262D] text-[#F2EDE4] text-xs px-3 py-2 outline-none"
+                      className="bg-surface border border-hairline text-ivory text-xs px-3 py-2 outline-none"
                     >
                       {TEMPLATE_OPTIONS.map((t) => (
                         <option key={t.id} value={t.id}>{t.label}</option>
@@ -187,7 +187,7 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
                           aria-label={`Set sheet background ${hex}`}
                           style={{ backgroundColor: hex }}
                           className={`w-6 h-6 border ${
-                            activeSheet.backgroundColor === hex ? 'border-[#C9A96E]' : 'border-[#44444E]'
+                            activeSheet.backgroundColor === hex ? 'border-champagne' : 'border-[#44444E]'
                           }`}
                         />
                       ))}
@@ -196,10 +196,11 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
                 </div>
 
                 {/* Proportional Print Spread Preview */}
-                <div className="border border-[#26262D] bg-[#0F0F13] p-6 flex items-center justify-center">
+                <div className="border border-hairline bg-[#202020] p-6 lg:p-10 flex items-center justify-center [perspective:1800px]">
                   <div
+                    key={activeSheet.id}
                     data-testid="album-sheet-canvas"
-                    className="relative w-full max-w-[780px] overflow-hidden border border-[#26262D]"
+                    className="print-sheet relative w-full max-w-[780px] overflow-hidden"
                     style={{
                       aspectRatio: String(Math.max(0.5, Math.min(3.5, aspectRatio))),
                       maxHeight: '560px',
@@ -219,7 +220,7 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
                             width: `${slot.w * 100}%`,
                             height: `${slot.h * 100}%`,
                           }}
-                          className="absolute overflow-hidden bg-[#1B1B20]"
+                          className="absolute overflow-hidden bg-surface"
                         >
                           <img
                             src={src}
@@ -239,12 +240,12 @@ export function AlbumDesignerView({ project, assets, albums, onAlbumUpdated }: P
                       <>
                         {/* Center Fold Gutter */}
                         <div
-                          className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border-l border-dashed border-[#C9A96E]/65 pointer-events-none"
+                          className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 border-l border-dashed border-champagne/65 pointer-events-none"
                           aria-hidden="true"
                         />
                         {/* Safe Margin Frame */}
                         <div
-                          className="absolute border border-dashed border-[#C9A96E]/40 pointer-events-none"
+                          className="absolute border border-dashed border-champagne/40 pointer-events-none"
                           style={{
                             left: `${(activeAlbum.safeMarginIn / Math.max(activeAlbum.widthIn, 1)) * 100}%`,
                             right: `${(activeAlbum.safeMarginIn / Math.max(activeAlbum.widthIn, 1)) * 100}%`,
